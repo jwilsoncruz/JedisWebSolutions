@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analizador de prospectos | Jedis Web Solutions</title>
+<meta name="claude:search" content="Herramienta para vender páginas web y perfiles de Google Maps a negocios de Trinidad, Beni. Permite agregar negocios, responder las 14 preguntas del test de SEO, GEO y Google Maps, ver el puntaje, llevar el estado de contacto y enviar el mensaje por WhatsApp. Funciona como un CRM ligero o calculadora de diagnóstico.">
+<style>
+:root{--bg:#f1f4f9;--card:#fff;--ink:#14202f;--mut:#566277;--bd:#d6dce6;--ac:#0a5fc0;--acs:#e1ecfa;--onac:#fff;--br:#b8844a;--s0:#7b8697;--s1:#2f7de1;--s2:#e09a12;--s3:#8b5cf0;--s4:#ea6a1f;--s5:#1fa463;--s6:#d4483f;--ok:#18794a;--mid:#a05f00;--bad:#b0332a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#091323;--card:#10203a;--ink:#e6edf7;--mut:#9fb0c8;--bd:#223656;--ac:#3cc2ff;--acs:#13304f;--onac:#04223a;--br:#d9a566;--ok:#55c488;--mid:#e0a64a;--bad:#ee7b70}}
+:root[data-theme="dark"]{--bg:#091323;--card:#10203a;--ink:#e6edf7;--mut:#9fb0c8;--bd:#223656;--ac:#3cc2ff;--acs:#13304f;--onac:#04223a;--br:#d9a566;--ok:#55c488;--mid:#e0a64a;--bad:#ee7b70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1120px;margin:auto;padding:0 16px}
+.hb{background:linear-gradient(180deg,#081528,#0d2342);border-bottom:3px solid var(--br)}header{padding:14px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lg{border-radius:50%;flex:none;box-shadow:0 0 0 2px #b8844a}.ti{flex:1;min-width:210px}
+h1{font:700 1.6rem/1.15 Georgia,"Times New Roman",serif;margin:0;color:#fff}
+header p{margin:3px 0 0;color:#e3b678}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}
+.go{background:var(--ac);color:var(--onac);border-color:var(--ac);text-decoration:none;padding:8px 14px;border-radius:8px;font-weight:600;display:inline-block}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.st div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.st b{font-size:1.5rem;display:block;line-height:1.2}
+.st span{color:var(--mut);font-size:.85rem}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl input{flex:1;min-width:150px}
+main{display:grid;grid-template-columns:340px 1fr;gap:16px;margin:14px auto 28px}
+@media(max-width:780px){main{grid-template-columns:1fr}#l{max-height:300px}.st{grid-template-columns:repeat(2,1fr)}}
+#l{overflow:auto;max-height:80vh;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+.it{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:10px 12px;border-left:6px solid var(--sc,var(--bd))}
+.it small{display:block;color:var(--mut)}
+.it.on{background:var(--acs)}.it b{font-weight:600}.chip{display:inline-block;margin-top:3px;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;color:var(--sc);background:color-mix(in srgb,var(--sc) 16%,transparent);border:1px solid color-mix(in srgb,var(--sc) 50%,transparent)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips .chip{margin:0;font-size:.85rem;padding:2px 11px}.fl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.fl button{border-radius:999px;padding:4px 12px;font-size:.88rem;border:2px solid var(--sc,var(--bd))}.fl button.on{background:var(--sc,var(--ac));color:#fff}
+.pill{font-weight:800;align-self:center;font-size:1.1rem}
+#d{background:var(--card);border:1px solid var(--bd);border-top:6px solid var(--sc,var(--bd));border-radius:10px;padding:18px}
+h2{margin:0;font:700 1.35rem Georgia,serif}
+h3{margin:20px 0 4px;font-size:1rem}
+.mut{color:var(--mut);font-size:.9rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.row label{display:flex;flex-direction:column;gap:2px;color:var(--mut);font-size:.85rem}
+.sc{display:flex;gap:18px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring div{width:78px;height:78px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:1.4rem}
+.bars{flex:1;min-width:200px;display:grid;gap:8px}
+.br{display:grid;grid-template-columns:48px 1fr 44px;gap:8px;align-items:center;font-size:.9rem}
+.br i{display:block;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}
+.br i u{display:block;height:100%;background:var(--ac)}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 8px 10px;border-top:1px solid var(--bd);border-left:5px solid transparent;flex-wrap:wrap}.q.v0{border-left-color:#c2413a}.q.v1{border-left-color:#e8a317}.q.v2{border-left-color:#1fa463}
+.q em{color:var(--mut);font-size:.8rem;font-style:normal}
+.seg{display:flex}
+.seg button{border-radius:0;padding:6px 10px;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin:0}
+.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button.on[data-v="0"]{background:#c2413a;color:#fff;border-color:#c2413a}.seg button.on[data-v="1"]{background:#e8a317;color:#1b1400;border-color:#e8a317}.seg button.on[data-v="2"]{background:#1fa463;color:#fff;border-color:#1fa463}
+textarea{width:100%;min-height:120px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ink);max-width:460px;width:calc(100% - 24px);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:.9rem;color:var(--mut)}
+dialog .ck{flex-direction:row;align-items:center;gap:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style></head><body><div class="hb"><div class="w"><header><img class="lg" src="data:image/jpeg;base64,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" alt="Logo de Jedis Web Solutions" width="64" height="64"><div class="ti"><h1>Analizador de prospectos</h1><p>Jedis Web Solutions · Marketing digital y desarrollo web</p></div>
+<div class="act"><button id="cs">Copiar todo para la planilla</button><button class="go" id="nw">Agregar negocio</button></div></header></div></div><div class="w">
+<div class="st" id="st"></div>
+<div class="fl" id="ch"></div><div class="ctl"><input id="s" placeholder="Buscar negocio" aria-label="Buscar negocio"><select id="r" aria-label="Rubro"></select><select id="e" aria-label="Estado"></select><select id="o" aria-label="Orden"><option value="p">Mayor puntaje</option><option value="m">Menor puntaje</option><option value="a">Alfabético</option></select></div>
+<main><div id="l"></div><div id="d"></div></main></div>
+<dialog id="dg"><form method="dialog" id="fm"><h2>Agregar negocio</h2><p class="mut">Mira su ficha en Google Maps y marca lo que ves. La app responde el test por ti.</p>
+<label>Nombre del negocio<input id="fn" required></label>
+<label>Teléfono o WhatsApp (8 dígitos, sin +591)<input id="fp" inputmode="numeric" maxlength="8"></label>
+<label>Rubro<input id="fr" list="rl" placeholder="Restaurante, Taller, Farmacia…"><datalist id="rl"></datalist></label>
+<label class="ck"><input type="checkbox" id="fx"> No aparece en Google Maps (hay que crearle el perfil)</label>
+<div id="fo"><label>Sitio web en su ficha<select id="fw"><option value="0">No tiene</option><option value="1">Solo Facebook o red social</option><option value="2">Tiene web propia</option></select></label>
+<label>Fotos<select id="ff"><option value="0">Ninguna</option><option value="1">Solo de clientes</option><option value="2">Subidas por el negocio</option></select></label>
+<label>Cantidad de reseñas<input id="fv" type="number" min="0" value="0"></label>
+<label class="ck"><input type="checkbox" id="fc" checked> La categoría describe bien al negocio</label>
+<label class="ck"><input type="checkbox" id="fa"> Tiene dirección clara</label>
+<label class="ck"><input type="checkbox" id="fh"> Tiene horario cargado</label></div>
+<div class="act"><button class="go" value="ok" id="fs">Agregar y analizar</button><button value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<script>
+const T="https://jwilsoncruz.github.io/JedisWebSolutions/test.html",H="https://jwilsoncruz.github.io/JedisWebSolutions/";
+const OF={S:"Sin web",F:"Solo Facebook",P:"Perfil incompleto",N:"Crear perfil nuevo"};
+const ES=["Por contactar","Contactado","Respondió","Test enviado","Propuesta","Cerrado","Descartado"];
+const Q=[["Perfil reclamado y verificado",1],["Categoría principal correcta"],["Nombre, dirección y teléfono correctos y iguales a su web"],["Horario completo, con feriados"],["Fotos propias y recientes"],["Descripción, productos y botón de WhatsApp o web"],["Pide reseñas y las responde"],["Publica novedades cada mes",1],["Web con título y descripción propios"],["Web rápida y clara en el celular"],["Aparece primero al buscar su nombre",1],["Web con preguntas frecuentes"],["Datos estructurados (schema.org)"],["Información igual en Google, redes y web",1]];
+const G=[["Google Maps",0,8],["Búsqueda (SEO)",8,11],["Respuestas de IA (GEO)",11,14]];
+const D0=`El Tabano Pub|71135555|Restaurante|S|211101
+Churrasquería La Estancia|34620022|Restaurante|S|211101
+Siete Toros|75019015|Restaurante|F|211211
+La Terraza del Club|67270800|Restaurante|S|211201
+Brasileirinho Restaurant|72849591|Restaurante|S|211201
+Hotel Colonial|72814027|Hotel|F|211211
+Hotel Piesta|78281650|Hotel|S|210101
+Hotel Santa Anita|72105653|Hotel|S|210101
+Hotel Mi Residencia|34621543|Hotel|S|210101
+Hotel Beni||Hotel|P|200101
+Clínica Velasco|34641777|Salud|F|211111
+Ferretería Fernandita Central|4634921|Ferretería|S|211101
+Comercial Ferretería Bernabe|76872664|Ferretería|F|111210
+Comercial Ferretería Rubi|70260992|Ferretería|S|210101
+Ferretería Comercial Mayta|74722164|Ferretería|P|210000
+Sol del Oriente|76867387|Ferretería|P|100200
+Consultorio Varelau|76871295|Salud|S|210200
+Clínica Redamar||Salud|P|100100
+Consultorio MED&ENF||Salud|P|200200
+Arminda Style|79200492|Belleza|S|211201
+Peluquería Nueva Imagen||Belleza|S|201101
+Salón de Belleza TATY|72810518|Belleza|S|210201
+Stylo Salón|76867575|Belleza|S|211000
+Salón Lisos y Rizos|61930568|Belleza|F|210210
+Taller Mecánico Micky|72068900|Taller|S|200201
+Taller El Negro||Taller|S|200101
+Taller mecánico Chuchin|69401819|Taller|S|210100
+Servicio mecánico automotriz|73983418|Taller|S|210200
+Flaval Repuestos|73925709|Taller|S|111100
+Farmacias El Carmen|34620921|Farmacia|F|211210
+Farmacia Farma Flor|34627971|Farmacia|S|211100
+Farmacia Trinifarma|34634913|Farmacia|S|211100
+Alondra Boutique|76867612|Boutique|F|211110
+Boutique Deseos & RH Spa|73994231|Boutique|S|201200
+Nefertiti Boutique|75899985|Boutique|F|210110
+Lolita Boutique||Boutique|P|201200`.split("\n").map(l=>{const[n,p,r,o,a]=l.split("|");return{n,p:p?"591"+p:"",r,o,a:[1,...a.split("").map(Number),1,0,0,1,0,0,1]}});
+let ST={};try{ST=JSON.parse(localStorage.getItem("jws4")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("jws4",JSON.stringify(ST))}catch(e){}};
+const $=id=>document.getElementById(id),all=()=>D0.concat(ST._n||[]),S=b=>ST[b.n]||{};
+const ans=b=>S(b).a||b.a,ofr=b=>S(b).o||b.o,est=b=>S(b).e||ES[0];
+const sm=(a,i,j)=>a.slice(i,j).reduce((x,y)=>x+y/2,0);
+function sc(b){const a=ans(b);return{g:G.map(x=>Math.round(sm(a,x[1],x[2])/(x[2]-x[1])*100)),t:Math.round(sm(a,0,14)/14*100)}}
+const lvl=t=>t<40?"Padawan":t<75?"Jedi":"Maestro",col=t=>t<40?"var(--bad)":t<75?"var(--mid)":"var(--ok)";
+const ph=p=>p?"+"+p.slice(0,3)+" "+p.slice(3):"";
+function msg(b){const s=sc(b),o=ofr(b);
+const of={S:"Además vimos que todavía no tiene página web propia: hacemos páginas para celular con WhatsApp, horarios y ubicación. ",F:"Vimos que usa Facebook como su sitio: podemos crearle una página web propia, rápida en el celular y con WhatsApp. ",P:"Vimos que a su perfil de Google Maps le faltan datos importantes y podemos dejarlo completo y actualizado. ",N:"Podemos crearle su perfil en Google Maps con fotos, horario, ubicación y WhatsApp. "}[o];
+const li=o==="N"?"Vea nuestro trabajo aquí: "+H+" ":"Puede hacer el test completo y gratis aquí: "+T+" y ver nuestro trabajo en "+H+" ";
+return "Hola, buenas. Le escribo de Jedis Web Solutions, de Trinidad. Estamos en una campaña de digitalización para negocios locales. Hicimos un análisis preliminar, desde afuera, del perfil de "+b.n+" en Google Maps y su presencia en línea, y salió con un puntaje de "+s.t+"% (Maps "+s.g[0]+"% · SEO "+s.g[1]+"% · GEO "+s.g[2]+"%). "+of+li+"¿Le interesa que le cuente más?"}
+let cur=D0[0].n;
+const EC=b=>"var(--s"+ES.indexOf(est(b))+")",RI={Restaurante:"🍽️",Hotel:"🏨",Salud:"🩺",Ferretería:"🔧",Belleza:"💇",Taller:"🚗",Farmacia:"💊",Boutique:"👗"},pt=p=>!p?["⛔","Sin teléfono"]:(p.length===11&&"67".includes(p[3]))?["📱","WhatsApp"]:["☎️","Fijo"];
+function chips(){const a=all(),c=$("e").value;$("ch").innerHTML=[["","Todos",a.length,"var(--ac)"]].concat(ES.map((x,i)=>[x,x,a.filter(b=>est(b)===x).length,"var(--s"+i+")"])).map(x=>`<button style="--sc:${x[3]}" data-e="${x[0]}" class="${c===x[0]?"on":""}">${x[1]} · ${x[2]}</button>`).join("")}
+$("ch").onclick=e=>{const t=e.target.closest("button");if(t){$("e").value=t.dataset.e;list();chips()}};
+const cb=(id,arr,first)=>$(id).innerHTML=(first?`<option value="">${first}</option>`:"")+arr.map(x=>`<option>${x}</option>`).join("");
+function filt(){const q=$("s").value.toLowerCase(),r=$("r").value,e=$("e").value,o=$("o").value;
+const v=all().filter(b=>b.n.toLowerCase().includes(q)&&(!r||b.r===r)&&(!e||est(b)===e));
+v.sort((x,y)=>o==="a"?x.n.localeCompare(y.n):o==="m"?sc(x).t-sc(y).t:sc(y).t-sc(x).t);return v}
+function stats(){const a=all(),t=a.map(b=>sc(b).t),av=Math.round(t.reduce((x,y)=>x+y,0)/t.length),c=a.filter(b=>est(b)!==ES[0]&&est(b)!=="Descartado").length;
+$("st").innerHTML=[[a.length,"Negocios","var(--ac)"],[av+"%","Puntaje promedio",col(av)],[c,"Ya contactados","var(--s1)"],[a.filter(b=>est(b)==="Cerrado").length,"Clientes cerrados","var(--s5)"]].map(x=>`<div style="border-top:4px solid ${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}
+function list(){const v=filt();$("l").innerHTML=v.length?v.map(b=>{const t=sc(b).t;return`<button class="it${b.n===cur?" on":""}" style="--sc:${EC(b)}" data-n="${b.n.replace(/"/g,"&quot;")}"><span><b>${RI[b.r]||"🏢"} ${b.n}</b><small>${pt(b.p)[0]} ${pt(b.p)[1]} · ${OF[ofr(b)]}</small><span class="chip">${est(b)}</span></span><span class="pill" style="color:${col(t)}">${t}%</span></button>`}).join(""):'<p class="mut" style="padding:12px">Ningún negocio coincide. Cambia la búsqueda o los filtros.</p>'}
+function det(){const b=all().find(x=>x.n===cur)||D0[0],a=ans(b),s=sc(b),m=msg(b),p=b.p,mob=p.length===11&&"67".includes(p[3]),st=S(b);
+const wa=mob?`<a class="go" target="_blank" rel="noopener" href="https://wa.me/${p}?text=${encodeURIComponent(m)}">Enviar por WhatsApp</a>`:`<span class="mut">${p?"Teléfono fijo: llamar al "+ph(p):"Sin teléfono: buscar otro contacto"}</span>`;
+$("d").style.setProperty("--sc",EC(b));
+$("d").innerHTML=`<h2>${RI[b.r]||"🏢"} ${b.n}</h2><p class="mut">${b.r||"Sin rubro"}${p?" · "+ph(p):""}</p><div class="chips"><span class="chip">${est(b)}</span><span class="chip" style="--sc:var(--s1)">${OF[ofr(b)]}</span><span class="chip" style="--sc:${pt(p)[1]==="WhatsApp"?"var(--s5)":pt(p)[1]==="Fijo"?"var(--s2)":"var(--s6)"}">${pt(p)[0]} ${pt(p)[1]}</span></div>
+<div class="row"><label>Estado<select id="es" style="border:2px solid ${EC(b)}">${ES.map(x=>`<option${x===est(b)?" selected":""}>${x}</option>`).join("")}</select></label>
+<label>Oferta<select id="of">${Object.keys(OF).map(k=>`<option value="${k}"${k===ofr(b)?" selected":""}>${OF[k]}</option>`).join("")}</select></label>
+<label>Fecha de contacto<input type="date" id="fe" value="${st.f||""}"></label></div>
+<label class="mut" style="display:block">Notas<textarea id="nt" style="min-height:60px" placeholder="Qué te dijo, qué falta, cuándo volver a escribir">${st.t||""}</textarea></label>
+<div class="sc"><div class="ring" style="background:conic-gradient(${col(s.t)} ${s.t}%,var(--bd) 0)"><div><span><b>${s.t}%</b><br><span class="mut">${lvl(s.t)}</span></span></div></div>
+<div class="bars">${G.map((x,i)=>`<div class="br"><span>${["Maps","SEO","GEO"][i]}</span><i><u style="width:${s.g[i]}%"></u></i><b>${s.g[i]}%</b></div>`).join("")}</div></div>
+${G.map(g=>`<h3>${g[0]}</h3>`+Q.slice(g[1],g[2]).map((q,k)=>{const i=g[1]+k;return`<div class="q v${a[i]}"><span>${i+1}. ${q[0]}<br><em>${q[1]?"Estimada: solo la sabe el dueño":"Sacada de datos públicos"}</em></span><span class="seg">${["No","A medias","Sí"].map((t,v)=>`<button data-q="${i}" data-v="${v}" class="${a[i]===v?"on":""}">${t}</button>`).join("")}</span></div>`}).join("")).join("")}
+<h3>Mensaje para enviar</h3><textarea id="m" aria-label="Mensaje">${m}</textarea>
+<div class="act">${wa}<button id="cp">Copiar mensaje</button><button id="rs">Restablecer respuestas</button>${b.c?'<button id="dl">Eliminar negocio</button>':""}<span id="ok" class="mut"></span></div>`}
+function ui(){stats();chips();list();det()}
+const put=(b,o)=>{ST[b.n]=Object.assign(S(b),o);save()};
+$("l").onclick=e=>{const t=e.target.closest(".it");if(t){cur=t.dataset.n;ui()}};
+$("d").onclick=e=>{const b=all().find(x=>x.n===cur),t=e.target;
+if(t.dataset.q!==undefined){const a=ans(b).slice();a[+t.dataset.q]=+t.dataset.v;put(b,{a});ui()}
+if(t.id==="rs"){const x=S(b);delete x.a;delete x.o;ST[b.n]=x;save();ui()}
+if(t.id==="dl"){if(t.dataset.s){ST._n=ST._n.filter(x=>x.n!==b.n);delete ST[b.n];cur=D0[0].n;save();ui()}else{t.dataset.s=1;t.textContent="Toca otra vez para eliminar"}}
+if(t.id==="cp"){const v=$("m").value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>$("ok").textContent="Mensaje copiado.").catch(()=>{$("m").select();$("ok").textContent="Selecciona y copia el texto."})}};
+$("d").onchange=e=>{const b=all().find(x=>x.n===cur),i=e.target.id;
+if(i==="of"){put(b,{o:e.target.value});ui()}if(i==="es"){put(b,{e:e.target.value});ui()}if(i==="fe")put(b,{f:e.target.value})};
+$("d").oninput=e=>{if(e.target.id==="nt"){put(all().find(x=>x.n===cur),{t:e.target.value})}};
+["s","r","e","o"].forEach(i=>$(i).oninput=()=>{list();chips()});
+$("cs").onclick=()=>{const t=["Negocio\tTeléfono\tOferta\tEstado\tRubro\tPuntaje\tDetalle\tFecha\tNotas"].concat(all().map(b=>{const s=sc(b);return[b.n,ph(b.p),OF[ofr(b)],est(b),b.r,s.t+"%","Maps "+s.g[0]+"% · SEO "+s.g[1]+"% · GEO "+s.g[2]+"%",S(b).f||"",(S(b).t||"").replace(/\s+/g," ")].join("\t")})).join("\n");
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("cs").textContent="Copiado: pégalo en la planilla"}).catch(()=>{$("cs").textContent="No se pudo copiar"});setTimeout(()=>$("cs").textContent="Copiar todo para la planilla",2500)};
+$("nw").onclick=()=>{$("fm").reset();$("fo").style.display="";$("dg").showModal()};
+$("fx").onchange=()=>{$("fo").style.display=$("fx").checked?"none":""};
+$("fm").onsubmit=e=>{const ok=e.submitter&&e.submitter.value==="ok",n0=$("fn").value.trim();if(!ok||!n0)return;
+let n=n0,k=2;while(all().some(x=>x.n===n))n=n0+" ("+k++ +")";
+const p=$("fp").value.replace(/\D/g,"").slice(0,8),nm=$("fx").checked,w=+$("fw").value,ww=w===2?1:0;
+const a=nm?Array(14).fill(0):[1,$("fc").checked?2:1,p&&$("fa").checked?1:0,$("fh").checked?1:0,+$("ff").value,w,+$("fv").value>=10?1:0,1,ww,ww,1,ww,ww,1];
+const o=nm?"N":w===2?"P":w===1?"F":"S";
+ST._n=(ST._n||[]).concat([{n,p:p.length===8?"591"+p:"",r:$("fr").value.trim(),o,a,c:1}]);save();cur=n;$("s").value="";$("r").value="";$("e").value="";ui()};
+cb("e",ES,"Todos los estados");
+function rubs(){const r=[...new Set(all().map(b=>b.r).filter(Boolean))];cb("r",r,"Todos los rubros");cb("rl",r)}
+rubs();$("nw").addEventListener("click",rubs);ui();
+</script></body></html>
